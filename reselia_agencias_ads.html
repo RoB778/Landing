@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reselia · Agencia Ads</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,300;9..144,400;500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0d1220;--navy2:#141b2e;--navy3:#1a2238;--white:#fff;--muted:#8b93a3;--muted2:#5a6474;--amber:#d98a1f;--indigo:#4f46e5;--green:#2f9e6f;--red:#d64534}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -39,11 +40,67 @@ h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;color:#fff;letter-spaci
 /* noise + cursor */
 .noise{position:absolute;inset:0;opacity:.035;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E")}
 #start,#replay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0d1220;z-index:50}.modal{text-align:center;color:#fff}.modal .logo{margin:0 auto 18px}.modal h3{font:400 38px Fraunces,serif}.modal p{margin:8px auto 20px;color:#8790a2}.play{border:0;padding:14px 34px;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#4338ca);color:#fff;font-weight:700;font-size:16px;cursor:pointer}.hint{position:fixed;bottom:24px;color:#49536a;font:11px 'IBM Plex Mono',monospace;letter-spacing:.08em}
+/* ===========================================================
+   COMPOSICIÓN VERTICAL (móvil)
+   El escenario original es 1920x1080 y se escala entero para caber. En un
+   móvil el marco mide ~340 px de ancho: escala 0,18 y textos de 4-5 px,
+   ilegibles. Cuando el contenedor es más alto que ancho, el escenario pasa
+   a 1080x1350 (4:5) y cada escena se reapila en una sola columna con
+   tipografía más grande en proporción. fit() elige el lienzo.
+   =========================================================== */
+body.portrait #stage{width:1080px;height:1350px}
+body.portrait .kicker{font-size:26px}
+body.portrait .sub{font-size:38px;line-height:1.4}
+body.portrait #s1 .wrap{width:960px;gap:30px}
+body.portrait #s1 h1,body.portrait #s5 h1{font-size:98px}
+body.portrait .logo{width:120px;height:120px;border-radius:30px}
+body.portrait .logo svg{width:76px;height:76px}
+body.portrait .pill{font-size:20px;padding:14px 26px}
+body.portrait #s2 .wrap{width:940px}
+body.portrait .grid2{grid-template-columns:1fr;gap:56px}
+body.portrait .bigline{font-size:92px}
+body.portrait #s2 .sub{max-width:none!important}
+body.portrait .metric .top{font-size:20px}
+body.portrait .metric .desc{font-size:32px}
+body.portrait .metric .n{font-size:110px}
+body.portrait #s3 .layout{width:960px;grid-template-columns:1fr;gap:40px}
+body.portrait .copy{gap:16px}
+body.portrait .copy h2{font-size:72px}
+body.portrait .points{display:none}
+body.portrait .body{min-height:0;padding:30px 34px 34px}
+body.portrait .lbl{font-size:22px}
+body.portrait .field{font-size:26px;min-height:130px}
+body.portrait .way{font-size:22px}
+body.portrait .btn{font-size:24px;padding:18px}
+body.portrait .stages{display:none}
+body.portrait .result p{font-size:25px}
+body.portrait .rh,body.portrait .seal{font-size:17px}
+body.portrait .url{font-size:18px}
+body.portrait #s4 .wrap{width:940px;gap:26px}
+body.portrait .headline{font-size:96px}
+body.portrait #s4 .sub{max-width:none!important}
+body.portrait .revenue{flex-direction:column;width:100%;max-width:720px;gap:16px}
+body.portrait .revcard{display:flex;align-items:center;gap:26px;padding:22px 30px}
+body.portrait .revcard b{font-size:60px;min-width:90px;text-align:center}
+body.portrait .revcard span{font-size:28px;margin-top:0}
+body.portrait #s5 .wrap{width:960px;gap:24px}
+body.portrait .cta{font-size:28px;padding:22px 42px}
+body.portrait .url2{font-size:38px}
+/* Portada y repetición: no están dentro del escenario escalado, así que
+   se adaptan al marco real con clamp() en vez de tamaños fijos. */
+.modal{padding:0 16px}
+.modal .logo{width:clamp(52px,14vmin,94px);height:clamp(52px,14vmin,94px);border-radius:clamp(14px,3.5vmin,24px)}
+.modal .logo svg{width:62%;height:62%}
+.modal h3{font-size:clamp(20px,5.5vmin,38px)}
+.modal p{font-size:clamp(12px,3vmin,16px);margin:6px auto clamp(12px,3vmin,20px)}
+.play{font-size:clamp(14px,3.2vmin,16px);padding:clamp(10px,2.4vmin,14px) clamp(22px,5vmin,34px)}
+.hint{bottom:clamp(8px,3vmin,24px);font-size:clamp(9px,2vmin,11px)}
+@media (max-height:260px){.hint{display:none}}
 </style>
 </head>
 <body>
-<div id="start"><div class="modal"><div class="logo"><svg viewBox="0 0 512 512"><circle cx="256" cy="256" r="174" fill="none" stroke="#fff" stroke-width="37"/><rect x="115" y="207" width="282" height="35" rx="17" fill="#fff"/><rect x="99" y="256" width="314" height="35" rx="17" fill="#fff"/><rect x="99" y="305" width="314" height="35" rx="17" fill="#d98a1f"/></svg></div><h3>Reselia · Agency Edition</h3><p>Vídeo promocional · 42 segundos</p><button class="play" id="startBtn">▶ Reproducir</button></div><div class="hint">MÚSICA · MOTION · SAAS</div></div>
-<div id="replay" style="display:none"><div class="modal"><div class="logo"><svg viewBox="0 0 512 512"><circle cx="256" cy="256" r="174" fill="none" stroke="#fff" stroke-width="37"/><rect x="115" y="207" width="282" height="35" rx="17" fill="#fff"/><rect x="99" y="256" width="314" height="35" rx="17" fill="#fff"/><rect x="99" y="305" width="314" height="35" rx="17" fill="#d98a1f"/></svg></div><h3>reselia.es</h3><p>Repetir anuncio</p><button class="play" onclick="location.reload()">↻ Repetir</button></div></div>
+<div id="start"><div class="modal"><div class="logo"><svg viewBox="0 0 512 512"><circle cx="256" cy="256" r="174" fill="none" stroke="#fff" stroke-width="37"/><rect x="115" y="207" width="282" height="35" rx="17" fill="#fff"/><rect x="99" y="256" width="314" height="35" rx="17" fill="#fff"/><rect x="99" y="305" width="314" height="35" rx="17" fill="#d98a1f"/></svg></div><h3>Reselia · Agency Edition</h3><p>Vídeo promocional · 42 segundos</p><button class="play" id="startBtn" type="button" aria-label="Reproducir el vídeo de demostración">▶ Reproducir</button></div><div class="hint">MÚSICA · MOTION · SAAS</div></div>
+<div id="replay" style="display:none"><div class="modal"><div class="logo"><svg viewBox="0 0 512 512"><circle cx="256" cy="256" r="174" fill="none" stroke="#fff" stroke-width="37"/><rect x="115" y="207" width="282" height="35" rx="17" fill="#fff"/><rect x="99" y="256" width="314" height="35" rx="17" fill="#fff"/><rect x="99" y="305" width="314" height="35" rx="17" fill="#d98a1f"/></svg></div><h3>reselia.es</h3><p>Repetir anuncio</p><button class="play" type="button" onclick="location.reload()" aria-label="Repetir el vídeo">↻ Repetir</button></div></div>
 <div id="stage"><div class="noise"></div>
 <section class="scene" id="s1"><div class="glow"></div><div class="wrap"><div class="logo scale" data-a="l1"><svg viewBox="0 0 512 512"><circle cx="256" cy="256" r="174" fill="none" stroke="#fff" stroke-width="37"/><rect x="115" y="207" width="282" height="35" rx="17" fill="#fff"/><rect x="99" y="256" width="314" height="35" rx="17" fill="#fff"/><rect x="99" y="305" width="314" height="35" rx="17" fill="#d98a1f"/></svg></div><div class="kicker rise" data-a="k1">Para agencias</div><h1 class="rise" data-a="h1">Convierte la reputación en una <span class="accent">nueva línea de ingresos.</span></h1><p class="sub rise" data-a="p1">Vende respuestas, SEO local, informes y captación de reseñas. Tú facturas. Reselia hace el trabajo pesado.</p><div class="pill rise" data-a="pill">Marca blanca · Multi-local · Recurrente</div></div></section>
 <section class="scene" id="s2"><div class="wrap grid2"><div><div class="kicker rise" data-a="k2">El cambio</div><div class="bigline rise" data-a="big">De “gestionar redes”<br>a <em>facturar reputación.</em></div><p class="sub rise" data-a="sub2" style="margin-top:24px;max-width:650px">Añade un servicio recurrente a tus clientes sin crear software, contratar un equipo nuevo ni cambiar tu stack.</p></div><div class="metric scale" data-a="metric"><div class="top"><span>Modelo de agencia</span><span>MRR</span></div><div class="n" id="num">0 €</div><div class="desc">Nuevo servicio facturable a tus clientes</div><div class="progress"><span id="prog"></span></div></div></div></section>
@@ -54,7 +111,17 @@ h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;color:#fff;letter-spaci
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function fit(){const sc=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`translate(-50%,-50%) scale(${sc})`}addEventListener('resize',fit);fit();
+function fit(){
+ // Lienzo vertical (1080x1350) cuando el marco es más alto que ancho; si no, el 16:9 original.
+ const vertical=innerHeight>innerWidth*1.02;
+ document.body.classList.toggle('portrait',vertical);
+ const W=vertical?1080:1920,H=vertical?1350:1080;
+ const sc=Math.min(innerWidth/W,innerHeight/H);
+ $('#stage').style.transform=`translate(-50%,-50%) scale(${sc})`;
+}
+addEventListener('resize',fit);addEventListener('orientationchange',fit);fit();
+// Si el visitante cambia de pestaña, silenciamos la música en vez de dejarla sonando de fondo.
+document.addEventListener('visibilitychange',()=>{if(!ctx)return;document.hidden?ctx.suspend():ctx.resume()});
 function scene(id,on=true){const e=$('#'+id); if(on){$$(`#${id} [data-a]`).forEach(x=>x.classList.remove('in','out'));e.classList.add('on')}else{e.classList.remove('on')}}
 function anim(k,d=0){const e=$(`[data-a="${k}"]`);if(!e)return;setTimeout(()=>e.classList.add('in'),d)}
 async function type(el,text,speed=19){el.textContent='';for(let i=0;i<text.length;i++){el.textContent+=text[i];await wait(text[i]===' '?7:speed)}}
@@ -69,7 +136,7 @@ async function run(){music();
  scene('s3');anim('k3',120);anim('h3',380);anim('s3sub',760);anim('pt1',1050);anim('pt2',1250);anim('pt3',1450);anim('app',350);await wait(1400);await type($('#review'),'Me cobraron de más y el camarero fue muy borde con mi mujer cuando se lo dijimos. No volvemos.',20);clickFx();await wait(400);$('#btn').style.transform='scale(.985)';await wait(90);$('#btn').style.transform='';await wait(400);['st0','st1','st2'].forEach((id,i)=>setTimeout(()=>{$('#'+id).classList.add('act')},i*620));await wait(2600);['st0','st1','st2'].forEach(id=>{$('#'+id).classList.remove('act');$('#'+id).classList.add('done')});$('#result').classList.add('in');await wait(5200);scene('s3',false);
  scene('s4');anim('k4',120);anim('head4',430);anim('sub4',1050);anim('rc1',1650);anim('rc2',1850);anim('rc3',2050);await wait(6200);scene('s4',false);
  scene('s5');anim('l5',100);anim('k5',320);anim('h5',650);anim('p5',1500);anim('cta',1900);anim('url',2300);await wait(6800);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+1.6);await wait(1700);$('#stage').style.transition='opacity .9s ease';$('#stage').style.opacity='0';await wait(950);$('#replay').style.display='flex'}
-$('#startBtn').onclick=async()=>{$('#start').style.transition='opacity .4s ease';$('#start').style.opacity='0';await wait(450);$('#start').style.display='none';run()}
+let _arrancado=false;$('#startBtn').onclick=async()=>{if(_arrancado)return;_arrancado=true;$('#start').style.transition='opacity .4s ease';$('#start').style.opacity='0';await wait(450);$('#start').style.display='none';run()}
 </script>
 </body>
 </html>
